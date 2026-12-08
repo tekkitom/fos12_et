@@ -67,15 +67,30 @@
 \titlegraphic{Für eigene Teile gilt: \includegraphics[height=1cm]{../../../../../../bilder/cc_by-nc-sa.eu.png}}
 
 \begin{document}
-  \begin{frame}<beamer>
+\begin{frame}<beamer>
     \titlepage
     % \hyperlink{Teil_2}{\beamerbutton{Go part 2}}
-  \end{frame}
+\end{frame}
 
+\begin{frame}{Aufgabe}
+   \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_aufgabe.png}
+\end{frame}
 
+\begin{frame}{Vollständiger Baum}
+   \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_baum.png}
+\end{frame}
+
+\begin{frame}{Maschen}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+\end{frame}
 
 \begin{frame}{LGS aufstellen (Schritt 1)}
-$\left( \begin{array}{lll}
+\begin{columns}
+  \begin{column}{.4\textwidth}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+ \end{column}
+  \begin{column}{.6\textwidth}
+    $\left( \begin{array}{lll}
 \text{R}_1+\text{R}_2+\text{R}_3 & & \\
 & \text{R}_3+\text{R}_4+\text{R}_5 & \\
 &&\text{R}_2 + \text{R}_4 + \text{R}_6 \\
@@ -93,10 +108,19 @@ $\left( \begin{array}{lll}
 %   0\\
 %      \end{array} \right)
 $
+In der Masche werden die Widerstände immer positiv gezählt. Unabhängig von Spannungspfeilen.
+ \end{column}
+\end{columns}
+
 \end{frame}
 
 \begin{frame}{LGS aufstellen (Schritt 2)}
-$\left( \begin{array}{lll}
+\begin{columns}
+  \begin{column}{.4\textwidth}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+ \end{column}
+  \begin{column}{.6\textwidth}
+  $\left( \begin{array}{lll}
 \text{R}_1+\text{R}_2+\text{R}_3 & & \\
 & \text{R}_3+\text{R}_4+\text{R}_5 & \\
 &&\text{R}_2 + \text{R}_4 + \text{R}_6 \\
@@ -113,10 +137,17 @@ $\left( \begin{array}{lll}
 %   0\\
 %      \end{array} \right)
 $
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{LGS aufstellen (Schritt 3)}
-$\left( \begin{array}{lll}
+\begin{columns}
+  \begin{column}{.4\textwidth}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+ \end{column}
+  \begin{column}{.6\textwidth}
+     $\left( \begin{array}{lll}
 \text{R}_1+\text{R}_2+\text{R}_3 & & \\
 & \text{R}_3+\text{R}_4+\text{R}_5 & \\
 &&\text{R}_2 + \text{R}_4 + \text{R}_6 \\
@@ -133,9 +164,18 @@ $\left( \begin{array}{lll}
   0\\
      \end{array} \right)
 $
+Die Quellspannungen werden positiv gezählt, wenn der Spannungspfeil der Quelle \alert{gegen} Umlaufrichtung der Masche ist. Sonst negativ.
+\end{column}
+\end{columns}
 \end{frame}
 
-\begin{frame}{LGS aufstellen (Schritt 4)}
+\begin{frame}[fragile]
+  \frametitle{LGS aufstellen (Schritt 4)}
+\begin{columns}
+  \begin{column}{.4\textwidth}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+ \end{column}
+  \begin{column}{.6\textwidth}
 $\left( \begin{array}{ccc}
 \text{R}_1+\text{R}_2+\text{R}_3 &\text{R}_3 & \\
 \text{R}_3& \text{R}_3+\text{R}_4+\text{R}_5 & \\
@@ -153,9 +193,18 @@ $\left( \begin{array}{ccc}
   0\\
      \end{array} \right)
 $
+Kopplungswiderstände: beide Maschen selbe Richtung $\rightarrow$ positiv. \\
+Beide Maschen unterschiedliche Richtung $\rightarrow$ negativ.
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{LGS aufstellen (Schritt 5)}
+\begin{columns}
+  \begin{column}{.4\textwidth}
+      \includegraphics[height=.85\textheight]{fos_12_1_uebung_maschen1_maschen.png}
+ \end{column}
+  \begin{column}{.6\textwidth}
 $\left( \begin{array}{ccc}
 \text{R}_1+\text{R}_2+\text{R}_3 &\text{R}_3 & \text{R}_2\\
 \text{R}_3& \text{R}_3+\text{R}_4+\text{R}_5 & -\text{R}_4\\
@@ -173,6 +222,10 @@ $\left( \begin{array}{ccc}
   0\\
      \end{array} \right)
 $
+Kopplungswiderstände: beide Maschen selbe Richtung $\rightarrow$ positiv. \\
+Beide Maschen unterschiedliche Richtung $\rightarrow$ negativ.
+\end{column}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Werte einsetzen (I)}
@@ -215,33 +268,45 @@ $\left( \begin{array}{ccc}
 $
 \end{frame}
 
-\begin{frame}{Eingabe in Octave}
+\begin{frame}{falsche Werte aus "`Ki"' für Octave}
  R = [1070, 270, 470;\\
-     270, 1280, 680;\\
-     470, 680, 1620];\\[\baselineskip]
+ 270, 1280, \alert{680}; \% richtig: -680 \\
+ 470, \alert{680}, 1620];\% richtig: -680\\[\baselineskip]
 u = [6;\\
-     2;\\
+\alert{2};\% richtig: -2\\
      0];\\[\baselineskip]
 I = R \textbackslash{} u;\\[\baselineskip]
 disp('Ströme in mA:');
 disp(I * 1000);
 \end{frame}
 
-\begin{frame}{Ströme}
+\begin{frame}{Korrigierte Eingabe für Octave}
+ R = [1070, 270, 470;\\
+ 270, 1280, -680; \\
+ 470, -680, 1620];\\[\baselineskip]
+u = [6;\\
+-2;\\
+     0];\\[\baselineskip]
+I = R \textbackslash{} u;\\[\baselineskip]
+disp('Ströme in mA:');
+disp(I * 1000);
+\end{frame}
+
+\begin{frame}{Ströme (korrigiert)}
   Maschenströme\\
  $\begin{array}{llcr}
-  \text{I}_{M1} &= I_1 &=& 6,31\ mA\\
-  \text{I}_{M2} &= I_5 &=& 1,55\ mA\\
-  \text{I}_{M3} &= I_6 &=& -2,48\ mA\\
+  \text{I}_{M1} &= I_1 &=& 9,72\ mA\\
+  \text{I}_{M2} &= I_5 &=& -6,58\ mA\\
+  \text{I}_{M3} &= I_6 &=& -5,58\ mA\\
  \end{array}$
 % \end{frame}
 \pause
 % \begin{frame}{
  \\[\baselineskip]Übrige Ströme\\
- $\begin{array}{llcrr}
-   \text{I}_{2} &= \text{I}_{M1} + \text{I}_{M3} & = & 6,31\ mA 2,48\ mA & = 3,83\ mA\\
-  \text{I}_{3} &= \text{I}_{M1} + \text{I}_{M2} &=& 6,31\ mA + 1,55\ mA &= 7,86\ mA\\
-  \text{I}_{4} &=\text{I}_{M2} - \text{I}_{M3} &=& 1,55\ mA + 2,48\ mA &= 4,03\ mA
+ $\begin{array}{llcrl}
+   \text{I}_{2} &= \text{I}_{M1} + \text{I}_{M3} & = & 9,72\ mA - 5,58\ mA & = 4,14\ mA\\
+  \text{I}_{3} &= \text{I}_{M1} + \text{I}_{M2} &=& 9,72\ mA - 6,58\ mA &= 3,14\ mA\\
+  \text{I}_{4} &=\text{I}_{M2} - \text{I}_{M3} &=& -6,58\ mA + 5,58\ mA &= -1\ mA
  \end{array}$
 \end{frame}
 
